@@ -1,0 +1,23 @@
+:root {
+/* Cores Principais de temas*/
+    --cor-primaria: #0800ff;
+    --cor-primaria-clara: #62b2eb;
+    --cor-primaria-escura: #2a6ba1;
+/* Cores Secundárias de Fundo*/
+    --cor-secundaria: #efefef;
+    --cor-fundo-tela: #e6f2ff;
+/*Cores de Feedback /Status*/
+    --cor-erro: #ce0000;
+    --cor-aviso: #f9a13a;
+    --cor-sucesso: #34b831;
+    --cor-info: #2c90d6;
+/* Cores de Texto e Divisórias*/
+    --cor-texto-principal: #01090f;
+    --cor-texto-secundario: #5c5c5c;
+    --cor-texto-contraste: #ffffff;
+    --cor-texto: #e0e0e0;
+/*Tipografia*/
+    --fonte-padrao: "Helvetica", "sans-serif";
+
+    --cor-divisor: #9e9e9e;
+}

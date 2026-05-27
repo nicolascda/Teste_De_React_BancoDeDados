@@ -1,0 +1,25 @@
+.botao{
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto-contraste);
+    padding: 0.625rem 1.25rem; /* Equivale 10px 20px */
+    border: none;
+    border-radius: 0.25rem;
+    font-weight: bold;
+    font-family: var(--fonte-padrao);
+    cursor: pointer;
+    /* Efeito Suave com o Hover*/
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.botao:hover {
+    filter: brightness(0.8); /* esmanece em 80%*/
+    transform: scale(1.02); /*aumenta de 2% de tamanho*/
+}
+
+.botao:disabled {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto-secundario);
+    cursor: not-allowed;
+    filter: none;
+    transform: none;
+}

@@ -1,0 +1,24 @@
+.input {
+    width: 100%;
+    padding: 0.625rem; /* 16px*/
+    border: 0.10rem solid var(--cor-texto);
+    border-radius: 0.25rem;
+    font-family: var(--fonte-padrao);
+    color: var(--cor-texto-principal);
+    background-color: #fff;
+    transition: border-color 0.3s ease;
+}
+
+/* Efeito ao clicar/focar no input */
+.input:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 0.15rem var(--cor-primaria-clara)
+}   
+
+/* caso fique desabilitadoele ficará com outro comportamento */
+.input:disabled {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto-secundario);
+    cursor: not-allowed;
+}

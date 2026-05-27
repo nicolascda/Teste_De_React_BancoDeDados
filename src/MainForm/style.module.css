@@ -1,0 +1,36 @@
+.formularioContainer {
+    background-color: #ffffff;
+    padding: 1.25rem; /*20px*/
+    border-radius: 0.3rem;
+    box-shadow: 0 0.2rem 0.4rem;
+}
+
+
+.titulo {
+    color: var(--cor-primaria);
+    margin-bottom: 1rem;
+}
+
+.pularLinha {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.25rem;
+}
+
+.label {
+    color: var(--cor-texto-secundario);
+    margin-bottom: 0.3215rem;
+    font-weight: bold;
+}
+
+.estiloSelect {
+    padding: 0.625rem;
+    border-color: var(--cor-texto);
+    border-radius: 0.2rem;
+}
+
+.alinharBotao {
+    display: flex;
+    justify-content: flex-end; /* Joga o botão para a direita, como no design */
+    margin-top: 1.5rem;
+}

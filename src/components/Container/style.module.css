@@ -1,0 +1,21 @@
+.container{
+    /* background-color: var(--cor-primaria); */
+    width: 100%;
+    max-width: 50rem; /* 800px*/
+    margin: 0 auto;
+    padding: 1.25rem;  /* 20px */
+    /*Configurar flexbox*/
+    display: flex;
+    flex-direction: column; /*alinha os filhos em coluna vertical*/
+    gap: 1.875rem;/*30px, cria respiro automático entre as seções*/
+}
+
+/*Media query para telas menores(mobile de até 600px)*/
+
+@media(max-width: 37.5rem)
+{
+    .container {
+        padding: 1rem;
+        gap: 1.25rem;
+    }
+}
