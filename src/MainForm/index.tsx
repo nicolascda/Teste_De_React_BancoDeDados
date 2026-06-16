@@ -2,129 +2,153 @@ import styles from "./style.module.css";
 import { Container } from "../components/Container";
 import { InputPadrao } from "../components/InputPadrao";
 import { BotaoPadrao } from "../components/BotaoPadrao";
-import { useState, useEffect} from "react";
-/* Criar interface */
-interface DadosCurso{
-    nomeCurso: string;
-    periodo: string;
+import { useState, useEffect } from "react";
+
+// Definição dos campos controlados da Locadora
+interface DadosLocadora {
+    nome: string;
+    genero: string;
+    idadeMinima: string; 
+    multiplayer: string;
 }
 
-interface MainFormProps{
-    aoAdicionar:(curso:any)=>void;
-    aoAtualizar:(curso:any)=>void;
-    cursoEmEdicao: any | null;
+interface MainFormProps {
+    aoAdicionar: (item: any) => void;
+    aoAtualizar: (item: any) => void;
+    cursoEmEdicao: any | null; 
+    estaCarregando?: boolean; // Captura se a requisição de 10s está acontecendo
 }
 
+export function MainForm({ aoAdicionar, aoAtualizar, cursoEmEdicao, estaCarregando = false }: MainFormProps) {
+    
+    // Estado inicial sincronizado com as colunas da tabela
+    const [dadosItem, setDadosItem] = useState<DadosLocadora>({
+        nome: '',
+        genero: '',
+        idadeMinima: '',
+        multiplayer: ''
+    });
 
-
-export function MainForm({aoAdicionar, aoAtualizar, cursoEmEdicao}:MainFormProps)
-{
-
-    const[dadosCurso, setDadosCurso] = useState<DadosCurso>({nomeCurso: ``, periodo: ``})
-
+    // Controla o preenchimento automático em caso de edição futura
     useEffect(() => {
-    if(cursoEmEdicao) {
-        setDadosCurso({
-            nomeCurso: cursoEmEdicao.nome,
-            periodo: cursoEmEdicao.periodo
-        });
-    }
-    else {
-        setDadosCurso({
-            nomeCurso: '',
-            periodo: ''
-        });
-    } 
+        if (cursoEmEdicao) {
+            setDadosItem({
+                nome: cursoEmEdicao.nome,
+                genero: cursoEmEdicao.genero,
+                idadeMinima: String(cursoEmEdicao.idadeMinima),
+                multiplayer: cursoEmEdicao.multiplayer
+            });
+        } else {
+            setDadosItem({ nome: '', genero: '', idadeMinima: '', multiplayer: '' });
+        } 
     }, [cursoEmEdicao]);
-    /*lidarcomMudança trabalhando o change event. */
 
-    const ligarComMudanca = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-        setDadosCurso({
-            ...dadosCurso,
+    // Atualiza o estado dinamicamente através do atributo 'name' do input
+    const lidarComMudanca = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+        setDadosItem({
+            ...dadosItem,
             [e.target.name]: e.target.value,
-        })
-    } //e: - representa um elemento
+        });
+    };
 
-    const cadastrarCurso = (e: any) => {
+    const cadastrarItem = (e: any) => {
         e.preventDefault();
-        if(cursoEmEdicao)
-        {
-            const cursoAtualizado = {
-                id: cursoEmEdicao.id,
-                nome: dadosCurso.nomeCurso,
-                periodo: dadosCurso.periodo
-            };
-            console.log("Alteração em formato JSON 👺 :\n",
-                JSON.stringify(cursoAtualizado, null, 20));
-            aoAtualizar(cursoAtualizado)
-        }
-        else {
-            const cursoNovo = {
-                id: "",
-                nome: dadosCurso.nomeCurso,
-                periodo: dadosCurso.periodo
-            };
-            console.log("Inclusão em formato JSON 🧙 :\n",
-                JSON.stringify(cursoNovo, null, 20));
-            aoAdicionar(cursoNovo);
+        
+        const itemDados = {
+            nome: dadosItem.nome,
+            genero: dadosItem.genero,
+            idadeMinima: dadosItem.idadeMinima,
+            multiplayer: dadosItem.multiplayer
+        };
+
+        if (cursoEmEdicao) {
+            aoAtualizar({ id: cursoEmEdicao.id, ...itemDados });
+        } else {
+            console.log("Inclusão Locadora em formato JSON 🧙:\n", JSON.stringify(itemDados, null, 2));
+            aoAdicionar(itemDados);
         }
 
-        setDadosCurso({nomeCurso: '', periodo: ''})
-    }
+        setDadosItem({ nome: '', genero: '', idadeMinima: '', multiplayer: '' });
+    };
 
     return (
-    <> 
         <Container>
             <section className={styles.formularioContainer}>
-                <h2 className={styles.titulo}>chamar curso em edição</h2>
-                <form  onSubmit = {cadastrarCurso}>
+                <h2 className={styles.titulo}>
+                    {cursoEmEdicao ? 'Editar Registro' : 'Cadastrar na Locadora'}
+                </h2>
+                <form onSubmit={cadastrarItem}>
+                    
+                    {/* Campo Nome */}
                     <div className={styles.pularLinha}>
-                        <label htmlFor="nomecurso" className={styles.label}> Nome do Curso
-                        </label>
-
+                        <label htmlFor="nome" className={styles.label}>Nome</label>
                         <InputPadrao
-                        type="text"
-                        id="nomecurso"
-                        name="nomeCurso"
-                        placeholder="Ex. DS"
-                        value = {dadosCurso.nomeCurso}
-                        onChange = {ligarComMudanca} // "chamar lidar com Mudança"
-                        required
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            placeholder="Ex: Resident Evil"
+                            value={dadosItem.nome}
+                            onChange={lidarComMudanca}
+                            disabled={estaCarregando} // Bloqueia digitação durante o envio
+                            required
                         />
                     </div>
 
+                    {/* Campo Gênero */}
                     <div className={styles.pularLinha}>
-                        <label htmlFor="periodo" className={styles.label}>
-                            Período
-                        </label>
+                        <label htmlFor="genero" className={styles.label}>Gênero</label>
+                        <InputPadrao
+                            type="text"
+                            id="genero"
+                            name="genero"
+                            placeholder="Ex: Terror / Sobrevivência"
+                            value={dadosItem.genero}
+                            onChange={lidarComMudanca}
+                            disabled={estaCarregando}
+                            required
+                        />
+                    </div>
 
+                    {/* Campo Idade Mínima */}
+                    <div className={styles.pularLinha}>
+                        <label htmlFor="idadeMinima" className={styles.label}>Idade Mínima</label>
+                        <InputPadrao
+                            type="number"
+                            id="idadeMinima"
+                            name="idadeMinima"
+                            placeholder="Ex: 16"
+                            value={dadosItem.idadeMinima}
+                            onChange={lidarComMudanca}
+                            disabled={estaCarregando}
+                            required
+                        />
+                    </div>
+
+                    {/* Campo Multiplayer */}
+                    <div className={styles.pularLinha}>
+                        <label htmlFor="multiplayer" className={styles.label}>Multiplayer?</label>
                         <select 
-                        className={styles.estiloSelect}
-                        name="periodo" 
-                        id="periodo" 
-                        value={dadosCurso.periodo} 
-                        onChange={ligarComMudanca}
-                        required
+                            className={styles.estiloSelect}
+                            name="multiplayer" 
+                            id="multiplayer" 
+                            value={dadosItem.multiplayer} 
+                            onChange={lidarComMudanca}
+                            disabled={estaCarregando}
+                            required
                         >
-                            <option value= "">Selection um Período</option>
-                            <option value= "matutino">Matutino</option>
-                            <option value= "vespertino">Vespertino</option>
-                            <option value= "noturno">Noturno</option>
-                            <option value= "integral">integeral Sesi/Senai</option>
-
+                            <option value="">Selecione uma opção</option>
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                            <option value="Apenas Co-op">Apenas Co-op</option>
                         </select>
                     </div>
 
-                    <BotaoPadrao className={styles.alinharBotao}
-                    type="submit"
-                  
-                    > 
-                        {/* Curso */}
-                        { cursoEmEdicao ? 'Salvar Alteração' : 'Inserir Curso' }
+                    {/* Altera o visual do botão dinamicamente para indicar o processamento */}
+                    <BotaoPadrao className={styles.alinharBotao} type="submit" disabled={estaCarregando}> 
+                        {estaCarregando ? 'Salvando no Banco (Aguarde 10s)...' : (cursoEmEdicao ? 'Salvar Alteração' : 'Cadastrar Item')}
                     </BotaoPadrao>
                 </form> 
             </section>
         </Container>
-    </>
-    )
+    );
 }
